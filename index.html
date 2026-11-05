@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+</head>
+<body>
+    <h1>To-Do App</h1>
+
+    <input id="taskInput" type="text" placeholder="Enter your task">
+    <button id="addBtn">Add</button>
+    <ul id="taskList">
+
+    </ul>
+    <p id="error"></p>
+
+    <script>
+        let input = document.querySelector("#taskInput");
+        let btn = document.querySelector("#addBtn");
+        let list = document.querySelector("#taskList");
+        let error = document.querySelector("#error");
+
+        btn.addEventListener("click", function() {
+            let task = input.value;
+            if (input.value.trim() === "") {
+                error.textContent = "Please enter a task"
+            } else  {
+                let li = document.createElement("li");
+                error.textContent = "";
+                li.textContent = task;
+                list.appendChild(li);
+                let deletebtn = document.createElement("button");
+                deletebtn.textContent = "Delete";
+                li.appendChild(deletebtn);
+
+                deletebtn.addEventListener("click", function() {
+                    li.remove();
+                });
+
+                let completebtn = document.createElement("button");
+                completebtn.textContent = "Complete";
+                li.appendChild(completebtn);
+
+                completebtn.addEventListener("click", function() {
+                    if (li.style.textDecoration === "line-through"){
+                        li.style.textDecoration = "none"
+                    } else {
+                        li.style.textDecoration = "line-through";
+                    } 
+                })
+                input.value = "";
+                
+            }
+        });
+    </script>
+</body>
+</html>
